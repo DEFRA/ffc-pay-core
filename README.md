@@ -238,6 +238,8 @@ Also asks for your personal SonarCloud token, used by the [SonarCloud Quality Ga
 
 Run all payment, document and PDS services. PDS is used by both payments and documents, so it always runs.
 
+Starts the shared local Azurite project from `fcp-pds-web` before launching services. Its Blob endpoint is `http://127.0.0.1:10070/devstoreaccount1`. If an old Azurite container is still running, copy out any blobs you need and stop the reported container before retrying.
+
 Runs `Seed` script when payment services are started, if `ffc-pay-scripts` repository is cloned.
 
 [`./start`](start)
@@ -249,7 +251,7 @@ Runs `Seed` script when payment services are started, if `ffc-pay-scripts` repos
 
 ### Stop
 
-Run all payment services.
+Stop the application services. Shared Azurite keeps running and retains its local Blob data.
 
 [`./stop`](stop)
 
